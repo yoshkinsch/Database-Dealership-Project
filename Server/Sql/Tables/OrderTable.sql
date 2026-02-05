@@ -1,0 +1,11 @@
+USE CarDataBase;
+GO
+-- CarSales.Order Table
+CREATE TABLE CarSales.[Order] (
+    OrderID INT PRIMARY KEY IDENTITY(1,1),
+    CarID INT NOT NULL FOREIGN KEY REFERENCES Vehicle.Car(CarID) ON DELETE CASCADE NULL,
+    CustomerID INT NOT NULL FOREIGN KEY REFERENCES CarSales.Customer(CustomerID) ON DELETE CASCADE NULL,
+    SalesPersonID INT NOT NULL FOREIGN KEY REFERENCES CarSales.SalesPerson(SalesPersonID) ON DELETE CASCADE NULL,
+    SellPrice DECIMAL(18, 2) CHECK (SellPrice >= 0)
+);
+GO

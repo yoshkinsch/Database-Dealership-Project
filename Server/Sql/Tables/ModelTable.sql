@@ -1,0 +1,9 @@
+USE CarDataBase;
+GO
+-- Vehicle.Model Table
+CREATE TABLE Vehicle.Model (
+    ModelID INT PRIMARY KEY IDENTITY(1,1),
+    MakeID INT NOT NULL FOREIGN KEY REFERENCES Vehicle.Make(MakeID) ON DELETE CASCADE,
+    Name NVARCHAR(100) NOT NULL UNIQUE
+);
+GO
